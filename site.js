@@ -106,7 +106,26 @@
         if (bio) {
             bio.innerHTML = '';
             (profile.bio || []).forEach(function (paragraph) {
-                bio.append(el('p', null, paragraph));
+                var p = el('p', null);
+                var label = 'Genocide and Atrocity Prevention Research Fellow';
+                var parts = paragraph.split(label);
+                var link = el('a', null, label);
+                link.href = 'https://www.ushmm.org/genocide-prevention/simon-skjodt-center/work/research/genocide-and-atrocity-prevention-research-fellowship';
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.style.textDecoration = 'underline';
+                var remainder = paragraph;
+                if (parts.length > 1) { p.append(document.createTextNode(parts[0]), link); remainder = parts.slice(1).join(label); }
+                var vicsLabel = 'Violence, Conflict, and Security (ViCS) Lab';
+                var vicsParts = remainder.split(vicsLabel);
+                var vicsLink = el('a', null, vicsLabel);
+                vicsLink.href = 'https://vics.lab.ufl.edu/';
+                vicsLink.target = '_blank';
+                vicsLink.rel = 'noopener noreferrer';
+                vicsLink.style.textDecoration = 'underline';
+                p.append(document.createTextNode(vicsParts[0]));
+                if (vicsParts.length > 1) p.append(vicsLink, document.createTextNode(vicsParts.slice(1).join(vicsLabel)));
+                bio.append(p);
             });
         }
 
@@ -151,6 +170,7 @@
 
             var items = (Array.isArray(section.items) ? section.items : [])
                 .filter(function (item) { return !item.hidden; });
+            if (section.title === 'Dissertation Project' && document.getElementById('dissertation-abstract')) { items.forEach(function (item) { if (item.abstract) { var details = el('details', 'pub-abstract'); details.append(el('summary', null, 'Read the full abstract'), el('p', null, item.abstract)); document.getElementById('dissertation-abstract').append(details); } }); return; }
             var heading = el('h2', null, section.title);
             heading.append(el('span', 'section-count', String(items.length)));
             container.append(heading);
@@ -223,7 +243,9 @@
             container.append(el('p', 'item-empty', 'Teaching content is coming soon.'));
         }
 
+        entries.sort(function (a, b) { return Number(/research/i.test(a.role || '')) - Number(/research/i.test(b.role || '')); }); var currentGroup = '';
         entries.forEach(function (entry) {
+            var group = /research/i.test(entry.role || '') ? 'Research assistantships' : 'Teaching'; if (group !== currentGroup) { container.append(el('h2', 'teaching-group-heading', group)); currentGroup = group; }
             var card = el('div', 'teaching-entry reveal');
             card.append(el('h2', 'teaching-role', entry.role || ''));
             if (entry.period) { card.append(el('span', 'teaching-period', entry.period)); }
@@ -279,37 +301,37 @@
             (section.entries || [])
                 .filter(function (entry) { return !entry.hidden; })
                 .forEach(function (entry) {
-                var entryEl = el('div', 'cv-entry');
+                    var entryEl = el('div', 'cv-entry');
 
-                if (entry.title || entry.date) {
-                    var head = el('div', 'cv-entry-head');
-                    head.append(el('span', 'cv-entry-title', entry.title || ''));
-                    if (entry.date) { head.append(el('span', 'cv-entry-date', entry.date)); }
-                    entryEl.append(head);
-                }
-
-                if (entry.detail) {
-                    var detail = el('p', 'cv-entry-detail', entry.detail);
-                    if (!entry.title && entry.date) {
-                        var head2 = el('div', 'cv-entry-head');
-                        head2.append(detail);
-                        head2.append(el('span', 'cv-entry-date', entry.date));
-                        entryEl.append(head2);
-                    } else {
-                        entryEl.append(detail);
+                    if (entry.title || entry.date) {
+                        var head = el('div', 'cv-entry-head');
+                        head.append(el('span', 'cv-entry-title', entry.title || ''));
+                        if (entry.date) { head.append(el('span', 'cv-entry-date', entry.date)); }
+                        entryEl.append(head);
                     }
-                }
 
-                if (Array.isArray(entry.bullets) && entry.bullets.length) {
-                    var list = el('ul');
-                    entry.bullets.forEach(function (bullet) {
-                        list.append(el('li', null, bullet));
-                    });
-                    entryEl.append(list);
-                }
+                    if (entry.detail) {
+                        var detail = el('p', 'cv-entry-detail', entry.detail);
+                        if (!entry.title && entry.date) {
+                            var head2 = el('div', 'cv-entry-head');
+                            head2.append(detail);
+                            head2.append(el('span', 'cv-entry-date', entry.date));
+                            entryEl.append(head2);
+                        } else {
+                            entryEl.append(detail);
+                        }
+                    }
 
-                sectionEl.append(entryEl);
-            });
+                    if (Array.isArray(entry.bullets) && entry.bullets.length) {
+                        var list = el('ul');
+                        entry.bullets.forEach(function (bullet) {
+                            list.append(el('li', null, bullet));
+                        });
+                        entryEl.append(list);
+                    }
+
+                    sectionEl.append(entryEl);
+                });
 
             target.append(sectionEl);
         });

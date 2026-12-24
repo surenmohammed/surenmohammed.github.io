@@ -4,7 +4,7 @@ window.SITE_DATA = {
   "profile": {
     "name": "Suren Jamal Mohammed",
     "fullName": "Suren Jamal Mohammed",
-    "role": "PhD candidate, Political Science",
+    "role": "PhD Candidate, Political Science",
     "institution": "University of Florida",
     "email": "suren.mohammed@ufl.edu",
     "photo": "suren-square.jpg",
@@ -16,11 +16,11 @@ window.SITE_DATA = {
       }
     ],
     "interests": [
-      "Political Violence; Communal Conflict; Conflict Forecasting; Political Mobilization;International Security; Middle East Politics; Kurdish Politics."
+      "Political Violence", "Communal Conflict", "Conflict Forecasting", "Political Mobilization", "International Security", "Middle East Politics", "Kurdish Politics"
     ],
     "bio": [
-      "I am a fourth-year Ph.D. candidate in Political Science, a Genocide and Atrocity Prevention Research Fellow at the United States Holocaust Memorial Museum’s Simon-Skjodt Center for the Prevention of Genocide, and a predoctoral fellow at the Violence, Conflict, and Security (ViCS) Lab at the University of Florida. I also hold an M.A. in International Affairs from Missouri State University and a B.A. in International Studies from the American University of Iraq, Sulaimani.",
-      "I study comparative politics and international security, with substantive research interests in political violence, civil wars, ethnic and communal conflict, identity-based conflict, and self-determination movements. My empirical research focuses primarily on the Middle East and North Africa (MENA). Methodologically, I employ both quantitative approaches—including statistical modeling and machine learning—and qualitative methods.",
+      "I am a Ph.D. candidate in Political Science, a Genocide and Atrocity Prevention Research Fellow at the United States Holocaust Memorial Museum’s Simon-Skjodt Center for the Prevention of Genocide, and a predoctoral fellow at the Violence, Conflict, and Security (ViCS) Lab at the University of Florida. I also hold an M.A. in International Affairs from Missouri State University and a B.A. in International Studies from the American University of Iraq, Sulaimani.",
+      "I study comparative politics and international security, with substantive research interests in political violence, civil wars, and self-determination movements. My empirical research focuses primarily on the Middle East and North Africa (MENA). My research also explores the application of artificial intelligence (AI) to the study of political violence. Methodologically, I employ both quantitative approaches—including statistical modeling and machine learning—and qualitative methods.",
       "My dissertation project examines the determinants of subnational variation in communal violence. Specifically, I ask why communal violence emerges and escalates in some localities but not in others within the same divided societies."
     ]
   },
@@ -81,22 +81,22 @@ window.SITE_DATA = {
       {
         "role": "Graduate Research Assistant",
         "org": "University of Florida",
-        "period": "Fall 2024 – Present",
-        "description": "Research assistant at the Violence, Conflict, and Security (ViCS) Lab, Florida Institute for National Security.",
+        "period": "Fall 2024 – Fall 2026",
+        "description": "Research assistant at the Violence, Conflict, and Security (ViCS) Lab, Florida Institute for National Security. Working with David S. Siroky.",
         "courses": []
       },
       {
         "role": "Graduate Teaching Assistant",
         "org": "Department of Political Science, University of Florida",
-        "period": "2023 – 2024",
+        "period": "2023 – 2026",
         "description": "",
-        "courses": []
+        "courses": ["Introduction to Comparative Politics — Conor O’Dwyer — Fall 2023", "African Politics — Nicholas Kerr — Spring 2024", "Introduction to Latin American Politics — Juliana Restrepo Sanín — Fall 2024", "Conflict Forecasting — David S. Siroky — Spring 2026"]
       },
       {
         "role": "Graduate Research Assistant",
         "org": "Missouri State University",
-        "period": "2021 – 2023",
-        "description": "",
+        "period": "Fall 2021 – Spring 2023",
+        "description": "Research assistant to David Romano.",
         "courses": []
       }
     ],
